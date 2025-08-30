@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Relax Mode - Beauty & Grooming</title>
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <!-- Font Awesome for Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+
+  <style>
+
+
+    body {
+      background-color: #ffffff;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+
+    /*--------------------------------------------------------------
+# Navbar
+--------------------------------------------------------------*/
+.navbar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 60px;
+  background-color: rgba(0, 0, 0, 0.5);
+  transition: padding 0.3s ease;
+}
+
+.logo-section {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo {
+  height: 60px;
+}
+
+.brand-text h1 {
+  color: var(--text-light);
+  font-size: 20px;
+  font-weight: 600;
+  margin: 0;
+}
+
+.brand-text p {
+  color: var(--text-light);
+  font-size: 12px;
+  letter-spacing: 2px;
+  margin-top: -4px;
+  margin-bottom: 0;
+}
+
+.nav-links {
+  display: flex;
+  gap: 35px;
+}
+
+.nav-links a {
+  color: var(--text-light);
+  text-decoration: none;
+  font-size: 16px;
+  font-weight: 600;
+  transition: color 0.3s;
+}
+
+.nav-links a:hover {
+  color: var(--primary-gold);
+}
+
+    /* --- Updated Header with Background Image --- */
+    .gradient-header {
+      /* The linear-gradient acts as a semi-transparent overlay to ensure text is readable */
+      background-image: 
+        /* linear-gradient(to right, rgba(212, 175, 55, 0.7), rgba(51, 51, 51, 0.85)),  */
+        url('slide4.png');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      color: white;
+      height: 700px; /* Increased height for better visual impact */
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* --- Hero Section --- */
+        /* .hero-section {
+            background-image: linear-gradient(rgba(0,0,0,0.65), rgba(0,0,0,0.65)), url('https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?q=80&w=2070&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            color: var(--text-light);
+        } */
+        .hero-section h1 {
+            font-family: var(--font-heading);
+            font-size: 72px;
+            font-weight: 700;
+        }
+        .hero-section p {
+            font-size: 18px;
+            max-width: 550px;
+            margin: 20px 0 30px;
+        }
+
+    /* --- Flip Card Animation --- */
+    .flip-card {
+      background-color: transparent;
+      width: 100%;
+      height: 250px;
+      perspective: 1000px; /* Gives the 3D effect */
+    }
+
+    .flip-card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      text-align: center;
+      transition: transform 0.7s;
+      transform-style: preserve-3d;
+    }
+
+    .flip-card:hover .flip-card-inner {
+      transform: rotateY(180deg);
+    }
+
+    .flip-card-front, .flip-card-back {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      -webkit-backface-visibility: hidden; /* Safari */
+      backface-visibility: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      border-radius: 1rem;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      padding: 1rem;
+    }
+
+    .flip-card-front {
+      background-color: white;
+      border: 1px solid #e9ecef;
+    }
+
+    .flip-card-back {
+      background-color: #1a1a1a;
+      color: #dbb17b; /* Gold text color */
+      transform: rotateY(180deg);
+    }
+    
+    /* --- General Icon Styling --- */
+    .icon-img {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      object-fit: cover;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(to right, #333, #dbb17b);
+      color: white;
+      font-size: 1.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .search-promo-icon {
+      margin-right: 15px;
+      color: #198754; /* Green checkmark color */
+    }
+
+    /* --- Search Filter Box Styling --- */
+    .filter-box {
+      background-color: black;
+      border-radius: 1rem;
+      padding: 1.5rem;
+      color: #dbb17b; /* Gold text color for the box */
+      transform: rotate(3deg);
+      transition: transform 0.5s ease, box-shadow 0.5s ease;
+      box-shadow: 0 12px 24px rgba(0,0,0,0.2);
+    }
+
+    .filter-box:hover {
+      transform: rotate(0deg);
+      box-shadow: 0 16px 32px rgba(0,0,0,0.25);
+    }
+
+    .filter-box .filter-item {
+      transition: background-color 0.3s ease;
+    }
+
+    .filter-box .filter-item:hover {
+      background-color: rgba(219, 177, 123, 0.2) !important; /* Hover effect with a gold tint */
+      cursor: pointer;
+    }
+
+    /* --- Responsive Adjustments --- */
+    @media (max-width: 767px) {
+      .gradient-header {
+        height: 350px;
+      }
+      .gradient-header h1 {
+        font-size: 2.5rem;
+      }
+      .filter-box {
+        transform: rotate(0deg); /* Remove rotation on mobile */
+      }
+    }
+
+  </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+  <header class="navbar text-white">
+    <div class="logo-section">
+      <!-- <img src="https://placehold.co/200x70/transparent/white?text=RelaxMode" alt="Relax Mode Logo" class="logo" /> -->
+      <div class="brand-text">
+        <h1>Relax Mode</h1>
+        <p>Tap Book relax</p>
+      </div>
+    </div>
+    <nav class="nav-links ">
+      <a href="/newcode.html">Home</a>
+      <a href="/service.html">Services</a>
+      <a href="#about">About Us</a>
+      <a href="#blog">Blog</a>
+      <a href="/contacts.html">Contact</a>
+    </nav>
+  </header>
+
+
+
+    <!-- HERO SECTION -->
+    <section class="gradient-header text-center">
+        <div class="container py-5">
+            <div class="row">
+                <div class="col-lg-8">
+                    <div data-aos="fade-up">
+                        <h1 class="display-4 fw-bold mb-3">Beauty & Grooming for Every Need <span class="gold-text">Relax Mode</span></h1>
+                        <p class="lead">From a quick trim to a full day of pampering, discover and book thousands of services from top-rated professionals.</p>
+                       
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+  <!-- Header Section with Background Image -->
+  <!-- <section class="gradient-header text-center">
+    <div class="container py-5">
+      <h1 class="display-4 fw-bold mb-3">Beauty & Grooming for Every Need</h1>
+      <p class="lead">From a quick trim to a full day of pampering, discover and book thousands of services from top-rated professionals.</p>
+    </div>
+  </section> -->
+
+  <!-- Categories Section -->
+  <section class="py-5">
+    <div class="container">
+      <h2 class="text-center fw-bold mb-5">Our Expertise</h2>
+      <div class="row g-4">
+        
+        <!-- Tech Innovators Card -->
+        <div class="col-lg-3 col-md-6">
+          <div class="flip-card">
+            <div class="flip-card-inner">
+              <div class="flip-card-front">
+                <div class="icon-img"><i class="fas fa-laptop-code"></i></div>
+                <h5 class="fw-bold">Tech Innovators</h5>
+              </div>
+              <div class="flip-card-back">
+                <h5 class="fw-normal">Developing smooth, secure mobile and web experiences.</h5>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Salon Industry Experts Card -->
+        <div class="col-lg-3 col-md-6">
+          <div class="flip-card">
+            <div class="flip-card-inner">
+              <div class="flip-card-front">
+                <div class="icon-img"><i class="fas fa-cut"></i></div>
+                <h5 class="fw-bold">Salon Industry Experts</h5>
+              </div>
+              <div class="flip-card-back">
+                <h5 class="fw-normal">Offering insights from the ground level of beauty businesses.</h5>
+            </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Marketing Professionals Card -->
+        <div class="col-lg-3 col-md-6">
+          <div class="flip-card">
+            <div class="flip-card-inner">
+              <div class="flip-card-front">
+                <div class="icon-img"><i class="fas fa-bullhorn"></i></div>
+                <h5 class="fw-bold">Marketing Professionals</h5>
+              </div>
+              <div class="flip-card-back">
+                <h5 class="fw-normal">Creating strategic visibility for both salons and the app.</h5>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Customer Experience Card -->
+        <div class="col-lg-3 col-md-6">
+          <div class="flip-card">
+            <div class="flip-card-inner">
+              <div class="flip-card-front">
+                <div class="icon-img"><i class="fas fa-pen-ruler"></i></div>
+                <h5 class="fw-bold">Customer Experience</h5>
+              </div>
+              <div class="flip-card-back">
+                <h5 class="fw-normal">Making sure the platform is intuitive and easy to use.</h5>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Search Promo Section -->
+  <section class="py-5 bg-light">
+    <div class="container">
+      <div class="row align-items-center g-5">
+        <!-- Left Content -->
+        <div class="col-lg-6">
+          <h2 class="fw-bold mb-4">Find Exactly What You Want</h2>
+          <p class="lead text-muted">Our app makes finding the perfect service effortless. Use our powerful filters to search by:</p>
+          <ul class="list-unstyled h5 fw-normal">
+            <li class="mb-3 d-flex align-items-center"><i class="fas fa-check-circle fa-lg search-promo-icon"></i> Service Type</li>
+            <li class="mb-3 d-flex align-items-center"><i class="fas fa-check-circle fa-lg search-promo-icon"></i> Price Range</li>
+            <li class="mb-3 d-flex align-items-center"><i class="fas fa-check-circle fa-lg search-promo-icon"></i> Location & Distance</li>
+            <li class="mb-3 d-flex align-items-center"><i class="fas fa-check-circle fa-lg search-promo-icon"></i> User Ratings & Reviews</li>
+            <li class="mb-3 d-flex align-items-center"><i class="fas fa-check-circle fa-lg search-promo-icon"></i> Salon Amenities</li>
+          </ul>
+        </div>
+
+        <!-- Right Box -->
+        <div class="col-lg-6">
+          <div class="filter-box shadow">
+              <div class="d-flex justify-content-between align-items-center mb-4">
+                <h5 class="fw-bold m-0">Search & Filter</h5>
+                <i class="fas fa-search fa-lg"></i>
+              </div>
+
+              <div class="mb-3 p-3 rounded bg-white bg-opacity-10 d-flex align-items-center filter-item" >
+                <i class="bi bi-geo-alt fs-3 me-3"></i>
+                <span class="fw-normal text-white">Near me (2.5 km)</span> 
+              </div>
+
+              <div class="mb-3 p-3 rounded bg-white bg-opacity-10 d-flex align-items-center filter-item">
+                 <i class="bi bi-currency-dollar fs-3 me-3"></i>
+                 <span class="fw-normal text-white">$20 - $100</span> 
+              </div>
+
+              <div class="mb-3 p-3 rounded bg-white bg-opacity-10 d-flex align-items-center filter-item">
+                  <i class="bi bi-star-fill fs-3 me-3"></i>
+                  <span class="fw-normal text-white">4.5+ Rating</span>
+              </div>
+
+              <div class="p-3 rounded bg-white bg-opacity-10 d-flex align-items-center filter-item">
+                  <i class="bi bi-clock fs-3 me-3"></i>
+                  <span class="fw-normal text-white">Available Today</span>
+              </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

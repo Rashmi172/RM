@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Terms and Conditions - Relax Mode</title>
+     <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f8f9fa;
+        }
+
+        .banner {
+            background: linear-gradient(135deg, #dbb17b 0%, #333 100%);
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            height: 80vh;
+        }
+
+        .banner::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.1);
+            z-index: 1;
+        }
+
+        .banner-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 20px;
+            margin-top: -20px;
+        }
+
+        .banner h1 {
+            font-size: 4rem;
+            font-weight: 300;
+            letter-spacing: 2px;
+            margin-top: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .banner p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            font-weight: 300;
+        }
+
+        
+ /* Bigger Single-Line Heading */
+    .banner h1 {
+        font-size: 5rem; /* Large text */
+        font-weight: 700;
+        letter-spacing: 1px;
+        white-space: nowrap; /* keep in one line */
+        margin-bottom: 25px;
+        text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.4);
+        opacity: 0;
+        transform: scale(0.8);
+        animation: zoomFadeIn 1.5s ease forwards;
+    }
+
+    .banner p {
+        font-size: 1.4rem;
+        font-weight: 300;
+        opacity: 0;
+        transform: translateY(20px);
+        animation: slideUpFade 2s ease forwards;
+        animation-delay: 0.8s;
+    }
+
+    @keyframes zoomFadeIn {
+        0% { opacity: 0; transform: scale(0.8); }
+        100% { opacity: 1; transform: scale(1); }
+    }
+
+    @keyframes slideUpFade {
+        0% { opacity: 0; transform: translateY(20px); }
+        100% { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 768px) {
+        .banner h1 { font-size: 3rem; }
+        .banner p { font-size: 1rem; }
+    }
+
+
+
+
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 60px 20px;
+            background: white;
+            box-shadow: 0 0 30px rgba(0, 0, 0, 0.1);
+            margin-top: -60px;
+            position: relative;
+            z-index: 3;
+            border-radius: 10px 10px 0 0;
+        }
+
+        .terms-section {
+            margin-bottom: 40px;
+            padding-bottom: 30px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .terms-section:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+        }
+
+        .section-title {
+            color: #dbb17b;
+            font-size: 1.4rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #dbb17b;
+            display: inline-block;
+        }
+
+        .terms-content {
+            color: #333;
+            font-size: 1rem;
+            line-height: 1.8;
+        }
+
+        .terms-content ul {
+            margin: 15px 0;
+            padding-left: 30px;
+        }
+
+        .terms-content li {
+            margin-bottom: 8px;
+            position: relative;
+        }
+
+        .terms-content li::marker {
+            color: #dbb17b;
+        }
+
+        .highlight-box {
+            background: linear-gradient(135deg, #dbb17b10, #dbb17b05);
+            border-left: 4px solid #dbb17b;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+
+        .contact-info {
+            background: #333;
+            color: white;
+            padding: 30px;
+            border-radius: 10px;
+            text-align: center;
+            margin-top: 40px;
+        }
+
+        .contact-info h3 {
+            color: #dbb17b;
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+
+        .contact-info p {
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #dbb17b;
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .back-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .back-to-top:hover {
+            background: #c09c5f;
+            transform: translateY(-3px);
+        }
+
+        .last-updated {
+            text-align: center;
+            color: #666;
+            font-style: italic;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+        }
+
+        @media (max-width: 768px) {
+            .banner h1 {
+                font-size: 2.5rem;
+            }
+
+            .banner p {
+                font-size: 1rem;
+            }
+
+            .container {
+                margin-top: -20px;
+                padding: 40px 15px;
+            }
+
+            .section-title {
+                font-size: 1.2rem;
+            }
+
+            .terms-content {
+                font-size: 0.95rem;
+            }
+        }
+
+        /* Smooth scrolling */
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+<body>
+    <!-- Banner Section -->
+ <div class="banner">
+    <div class="banner-content">
+        <h1 class="animated-heading">Terms & Conditions</h1>
+        <p class="animated-subtitle">Please read these terms carefully before using our services</p>
+    </div>
+</div>
+    <!-- Main Content -->
+    <div class="container">
+        <!-- Section 1 -->
+        <div class="terms-section">
+            <h2 class="section-title">1. Acceptance of Terms</h2>
+            <div class="terms-content">
+                <p>By accessing, downloading, installing, or using the Relax Mode mobile application, website, or related services ("Services"), you acknowledge that you have read, understood, and agree to be bound by these Terms & Conditions ("Terms"). These Terms, along with our Privacy Policy, form a legally binding agreement between you and Relax Mode.</p>
+                <div class="highlight-box">
+                    <p>If you do not agree with any part of these Terms, you must not use the Services. We recommend reviewing these Terms periodically, as they may be updated without prior notice.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 2 -->
+        <div class="terms-section">
+            <h2 class="section-title">2. Eligibility & User Account</h2>
+            <div class="terms-content">
+                <p>To create an account and use Relax Mode's Services, you must:</p>
+                <ul>
+                    <li>Be 18 years of age or older (or the legal age in your jurisdiction).</li>
+                    <li>Provide accurate, current, and complete registration details.</li>
+                    <li>Maintain the confidentiality of your login credentials.</li>
+                    <li>Accept full responsibility for all activities under your account.</li>
+                </ul>
+                <p>We reserve the right to suspend or terminate accounts that are incomplete, inaccurate, inactive, or found to be engaging in fraudulent, abusive, or illegal activity.</p>
+            </div>
+        </div>
+
+        <!-- Section 3 -->
+        <div class="terms-section">
+            <h2 class="section-title">3. User Obligations & Responsibilities</h2>
+            <div class="terms-content">
+                <p>You agree to:</p>
+                <ul>
+                    <li>Use Relax Mode only for lawful and intended purposes.</li>
+                    <li>Avoid any harassment, abuse, or threatening behavior towards service providers or other users.</li>
+                    <li>Not disrupt, interfere with, or damage the platform's functionality.</li>
+                    <li>Not attempt to copy, reproduce, or exploit any part of the Service without written consent.</li>
+                    <li>Cooperate with service providers and ensure a safe, respectful environment during appointments.</li>
+                </ul>
+                <p>Any violation of these obligations may result in immediate suspension or termination of your account.</p>
+            </div>
+        </div>
+
+        <!-- Section 4 -->
+        <div class="terms-section">
+            <h2 class="section-title">4. Service Provider Guidelines</h2>
+            <div class="terms-content">
+                <p>All service providers ("SPs") listed on Relax Mode must:</p>
+                <ul>
+                    <li>Be trained, verified, and approved by Relax Mode.</li>
+                    <li>Maintain high standards of hygiene, safety, and professionalism.</li>
+                    <li>Arrive punctually, appropriately dressed, and equipped with necessary tools/products.</li>
+                    <li>Communicate respectfully with customers.</li>
+                    <li>Avoid cancellations except for emergencies and notify both the customer and Relax Mode in advance.</li>
+                </ul>
+                <p>Any SP found violating these guidelines may be permanently removed from the platform.</p>
+            </div>
+        </div>
+
+        <!-- Section 5 -->
+        <div class="terms-section">
+            <h2 class="section-title">5. Booking, Rescheduling & Cancellation Policy</h2>
+            <div class="terms-content">
+                <p><strong>For Customers:</strong></p>
+                <ul>
+                    <li>Appointments may be booked via the mobile app or website.</li>
+                    <li>Cancellations or reschedules must be made at least 2 hours before the appointment.</li>
+                    <li>Late cancellations may result in a cancellation fee.</li>
+                </ul>
+                <p><strong>For Service Providers:</strong></p>
+                <ul>
+                    <li>Cancellations must be communicated to both Relax Mode and the customer as early as possible.</li>
+                    <li>Frequent last-minute cancellations may result in penalties or suspension.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Section 6 -->
+        <div class="terms-section">
+            <h2 class="section-title">6. Pricing, Payments & Refunds</h2>
+            <div class="terms-content">
+                <ul>
+                    <li>All prices are listed in INR and inclusive of applicable taxes.</li>
+                    <li>Payments may be made online through UPI, credit/debit cards, wallets, or other approved methods.</li>
+                    <li>Relax Mode reserves the right to modify prices without prior notice.</li>
+                    <li>Refunds will only be issued in cases where services are canceled by Relax Mode or the assigned SP.</li>
+                    <li>Refunds, if approved, will be processed within 7 working days.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Section 7 -->
+        <div class="terms-section">
+            <h2 class="section-title">7. No-Show, Delays & Waiting Time</h2>
+            <div class="terms-content">
+                <ul>
+                    <li>Customers must be present at the appointment location at the scheduled time.</li>
+                    <li>SPs will wait for 15 minutes; after that, the service may be marked as a no-show with no refund.</li>
+                    <li>SPs arriving late due to traffic or unforeseen events must inform the customer immediately.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Section 8 -->
+        <div class="terms-section">
+            <h2 class="section-title">8. Complaints & Dispute Resolution</h2>
+            <div class="terms-content">
+                <ul>
+                    <li>Complaints must be submitted within 24 hours of service completion via the app or email.</li>
+                    <li>Relax Mode will investigate complaints and may offer refunds, service reassignments, or other resolutions.</li>
+                    <li>Our decision will be final in case of disputes.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Section 9 -->
+        <div class="terms-section">
+            <h2 class="section-title">9. Service Coverage Area</h2>
+            <div class="terms-content">
+                <ul>
+                    <li>Relax Mode operates in selected cities and service zones.</li>
+                    <li>Availability may vary by location, time slot, or service type.</li>
+                    <li>We reserve the right to decline services outside operational zones.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Section 10 -->
+        <div class="terms-section">
+            <h2 class="section-title">10. User Content & Feedback</h2>
+            <div class="terms-content">
+                <ul>
+                    <li>Users may submit reviews, ratings, and feedback.</li>
+                    <li>By submitting content, you grant Relax Mode a non-exclusive, royalty-free license to use, display, and reproduce it.</li>
+                    <li>We may moderate or remove content that is false, misleading, defamatory, or inappropriate.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Section 11 -->
+        <div class="terms-section">
+            <h2 class="section-title">11. Data Privacy & Security</h2>
+            <div class="terms-content">
+                <p>Your personal information will be handled in accordance with our Privacy Policy. Relax Mode employs security measures to protect your data but cannot guarantee 100% security of electronic transmissions.</p>
+            </div>
+        </div>
+
+        <!-- Section 12 -->
+        <div class="terms-section">
+            <h2 class="section-title">12. Intellectual Property Rights</h2>
+            <div class="terms-content">
+                <ul>
+                    <li>All app content, designs, trademarks, and logos are the property of Relax Mode.</li>
+                    <li>Unauthorized use, reproduction, or distribution of these materials is strictly prohibited.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Section 13 -->
+        <div class="terms-section">
+            <h2 class="section-title">13. Promotions, Offers & Rewards</h2>
+            <div class="terms-content">
+                <ul>
+                    <li>Promotional campaigns may be time-limited and subject to specific conditions.</li>
+                    <li>Offers cannot be combined unless explicitly stated.</li>
+                    <li>Loyalty points have no cash value and cannot be transferred.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Section 14 -->
+        <div class="terms-section">
+            <h2 class="section-title">14. Limitation of Liability</h2>
+            <div class="terms-content">
+                <p>To the maximum extent permitted by law:</p>
+                <ul>
+                    <li>Relax Mode will not be liable for indirect, incidental, or consequential damages.</li>
+                    <li>Our total liability will not exceed the amount paid for the service in question.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Section 15 -->
+        <div class="terms-section">
+            <h2 class="section-title">15. Indemnification</h2>
+            <div class="terms-content">
+                <p>You agree to indemnify and hold Relax Mode harmless from any claims, damages, or expenses resulting from your misuse of the Services or breach of these Terms.</p>
+            </div>
+        </div>
+
+        <!-- Section 16 -->
+        <div class="terms-section">
+            <h2 class="section-title">16. Termination & Suspension</h2>
+            <div class="terms-content">
+                <p>We may suspend or terminate accounts for:</p>
+                <ul>
+                    <li>Violations of these Terms.</li>
+                    <li>Fraudulent or abusive behavior.</li>
+                    <li>Repeated cancellations or no-shows.</li>
+                    <li>Misuse of offers or discount programs.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Section 17 -->
+        <div class="terms-section">
+            <h2 class="section-title">17. Force Majeure</h2>
+            <div class="terms-content">
+                <p>Relax Mode will not be liable for delays or service failures caused by events beyond our control, including natural disasters, strikes, internet outages, or pandemics.</p>
+            </div>
+        </div>
+
+        <!-- Section 18 -->
+        <div class="terms-section">
+            <h2 class="section-title">18. Special Situations & Safety Policies</h2>
+            <div class="terms-content">
+                <ul>
+                    <li>Fake bookings, misuse of offers, or abusive behavior will result in permanent bans.</li>
+                    <li>Services involving minors must be supervised by an adult.</li>
+                    <li>Customers with allergies must inform SPs in advance.</li>
+                    <li>Surveillance cameras must be disclosed to SPs prior to service.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Section 19 -->
+        <div class="terms-section">
+            <h2 class="section-title">19. Governing Law & Jurisdiction</h2>
+            <div class="terms-content">
+                <p>These Terms will be governed by the laws of India, with exclusive jurisdiction in Nagpur, Maharashtra.</p>
+            </div>
+        </div>
+
+        <!-- Section 20 -->
+        <div class="terms-section">
+            <h2 class="section-title">20. Changes to Terms</h2>
+            <div class="terms-content">
+                <p>We may update these Terms at any time. Updates will be effective immediately upon posting in the app or on the website.</p>
+            </div>
+        </div>
+
+     
+
+
+        <!-- Section 21 -->
+        <div class="terms-section">
+            <h2 class="section-title">21. Contact Us</h2>
+            <div class="terms-content">
+                <div class="contact-info">
+                    <h3>Get in Touch</h3>
+                    <p><i class="fa-solid fa-envelope"></i> Email: support@relaxmode.in</p>
+                    <p><i class="fa-solid fa-phone"></i> Customer Support: Available 24×7</p>
+                </div>
+            </div>
+        </div>
+  
+
+     
+    </div>
+
+    <!-- Back to Top Button -->
+    <a href="#" class="back-to-top" id="backToTop">↑</a>
+
+    <script>
+        // Back to top functionality
+        window.addEventListener('scroll', function() {
+            const backToTop = document.getElementById('backToTop');
+            if (window.pageYOffset > 300) {
+                backToTop.classList.add('visible');
+            } else {
+                backToTop.classList.remove('visible');
+            }
+        });
+
+        document.getElementById('backToTop').addEventListener('click', function(e) {
+            e.preventDefault();
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+    </script>
+</body>
+</html>
